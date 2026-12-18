@@ -38,6 +38,6 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
     html=html.replace(/<\/body>\s*<\/html>\s*$/i,BG+'</body></html>');
     if(html.indexOf('setTimeout(function(){try{fetch(')<0)html+=BG;
   }
-  document.open();document.write(html);document.close();
+  var sp0=document.getElementById('sp');if(sp0)sp0.remove();html=html.replace(/<body[^>]*>/i,function(m){return m+"<script>(function(){var s=document.getElementById('sp');if(s)s.remove()})()<\/script>"});document.open();document.write(html);document.close();setTimeout(function(){var s=document.getElementById('sp');if(s)s.remove()},300);
 })();
 </script></body></html>
